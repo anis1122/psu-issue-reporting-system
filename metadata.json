@@ -1,0 +1,5 @@
+{
+  "name": "PSU Issue Reporting System",
+  "description": "A comprehensive issue reporting system for students and staff, featuring a landing page, issue tracking, and maintenance dashboards.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSU Issue Reporting System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Load Leaflet JS globally -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'psu-blue': '#003C71',
+              'psu-blue-soft': '#E6EEF5',
+              'psu-text': '#334155',
+              'soft-bg': '#F8FAFC',
+            },
+            fontFamily: {
+              // Prioritize 'CustomFont' first, fallback to 'Kanit'
+              sans: ['CustomFont', 'Kanit', 'sans-serif'],
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.4s ease-out forwards',
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              }
+            },
+            boxShadow: {
+              'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.05)',
+              'soft-hover': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
+              'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* Setup for Custom Font */
+      @font-face {
+        font-family: 'CustomFont';
+        /* 
+           TODO: 
+           1. Download the font file from your Google Drive.
+           2. Place it in the 'public' folder of your project.
+           3. Rename it to 'my-font.ttf' (or update the url below).
+        */
+        src: url('/my-font.ttf') format('truetype'); 
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      body {
+        font-family: 'CustomFont', 'Kanit', sans-serif;
+        background-color: #F8FAFC;
+        color: #334155;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      /* High Performance Card - No Backdrop Blur */
+      .soft-card {
+        background: #FFFFFF;
+        border: 1px solid #F1F5F9;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        border-radius: 1rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .soft-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+      }
+
+      /* Clean Inputs */
+      input, select, textarea {
+        background-color: #F8FAFC !important;
+        border: 1px solid #E2E8F0 !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      input:focus, select:focus, textarea:focus {
+        background-color: #FFFFFF !important;
+        border-color: #003C71 !important;
+        box-shadow: 0 0 0 2px rgba(0, 60, 113, 0.1) !important;
+      }
+
+      /* Leaflet specific fix for map rendering */
+      .leaflet-container {
+        z-index: 0;
+        border-radius: 1rem;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
