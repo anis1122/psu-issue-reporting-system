@@ -93,7 +93,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({ onClose, onLogin, initia
             <div className="mt-6 text-center text-xs text-slate-400">
                 <p className="font-bold mb-1">Demo Accounts:</p>
                 <div className="space-y-1 font-mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100">
-                    <p>User: admin | Pass: psu@2024</p>
                     <p>User: staff1 | Pass: psu@2024</p>
                     <p>User: student1 | Pass: psu@2024</p>
                 </div>
